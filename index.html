@@ -92,8 +92,6 @@
   th .mt{white-space:nowrap; opacity:.72; font-weight:500}
   /* le nom de la facture garde ses mots ensemble tant que la place le permet */
   table td:first-child{text-wrap:balance}
-  .tarifLigne{margin:0 0 14px; color:var(--ink-2); font-size:13.5px}
-  .tarifLigne a{color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent)}
   .total{display:flex; align-items:baseline; justify-content:space-between; gap:16px;
     margin-top:16px; padding:14px 18px; background:var(--accent-soft); border-radius:12px}
   .total span{font-size:13px; color:var(--ink-2); text-transform:uppercase; letter-spacing:.05em; font-weight:600}
@@ -114,7 +112,7 @@
   .kv span{color:var(--ink-3); min-width:0}
   .kv b{font-weight:600; white-space:nowrap}
   .kv.gras span{color:var(--ink)} .kv.gras b{font-weight:700}
-  .kv.detail span{color:var(--ink-2)}
+  .kv.detail span{color:var(--ink)}
   .kv.detail small{display:block; font-size:12px; color:var(--ink-3); margin-top:1px}
   #impression .kv.detail small{font-size:6.5pt; color:#555}
   /* dates de la période en tête de carte : sans libellé, il n'y a pas la place
@@ -187,9 +185,8 @@
 
   .grid{display:grid; gap:12px}
   .g2{grid-template-columns:repeat(2,1fr)}
-  .g4{grid-template-columns:repeat(4,1fr)}
   .g5{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-  @media(max-width:720px){.g2,.g4{grid-template-columns:1fr}}
+  @media(max-width:720px){.g2{grid-template-columns:1fr}}
   .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px}
   button.act{border:1px solid var(--accent); background:var(--accent); color:#fff;
     padding:10px 20px; border-radius:99px; font:inherit; font-weight:600; font-size:14px; cursor:pointer}
@@ -212,6 +209,17 @@
   .signaler a:hover{color:var(--accent); border-color:var(--accent)}
   .import{border:1px dashed var(--line); border-radius:12px; padding:14px 16px; margin-bottom:18px}
   .import textarea{margin-top:10px}
+  .formfac .import{border:none; padding:0; margin-bottom:6px; display:flex; flex-direction:column; gap:10px}
+  .formfac button.large{width:100%; min-height:50px; font-size:15.5px}
+  .formfac .aide{margin:0; font-size:13.5px; color:var(--ink-2)}
+  .formfac details summary{cursor:pointer; color:var(--accent); font-size:14px; font-weight:600; padding:4px 0}
+  .formfac label{text-transform:none; letter-spacing:0; font-size:13.5px; color:var(--ink-2); margin-bottom:5px}
+  .formfac .rubrique{border:1px solid var(--line); border-radius:14px; padding:12px 14px 14px; margin:14px 0 0; min-width:0}
+  .formfac .rubrique legend{padding:0 6px; margin-left:-6px; font-size:14px; font-weight:700; color:var(--ink)}
+  .formfac .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .formfac .reglages{margin-top:16px; border-top:1px solid var(--line); padding-top:10px}
+  .formfac .reglages summary span{display:block; font-weight:400; color:var(--ink-3); font-size:13px; margin-top:2px}
+  .formfac .reglages[open] > .duo, .formfac .reglages[open] > div{margin-top:12px}
   .voile{position:fixed; inset:0; z-index:60; background:rgba(17,24,39,.45);
     display:flex; align-items:flex-start; justify-content:center; padding:44px 20px; overflow:auto}
   .voile .panneau{background:var(--card); border-radius:18px; padding:24px 28px 28px;
@@ -229,8 +237,6 @@
   .edit:hover{border-color:var(--line); background:rgba(255,255,255,.75)}
   .edit:focus{background:var(--card); border-color:var(--accent); outline:none}
   .edit.nom{font-size:15px; font-weight:700; letter-spacing:-.01em; flex:1; min-width:0}
-  .edit.surf{width:66px; text-align:right; font-weight:600; font-size:13.5px}
-  .edit.surf::-webkit-outer-spin-button,.edit.surf::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
   .englobe{margin:12px 0 0; color:var(--ink-2); font-size:13.5px}
   .sep2{border-top:1px solid var(--line); margin:8px 0 6px}
   .plus{border:1px solid var(--line); background:var(--card); color:var(--accent);
@@ -599,7 +605,7 @@ fr:{
  aRegler:"À régler", total:"Total", totalARegler:"Total à régler",
 
  histTarifs:"Historique des tarifs",
- facture:"Facture", dateFacture:"Date", periode:"Période facturée",
+ facture:"Facture", dateFacture:"Date de la facture", periode:"Période facturée",
  evolution:"Évolution", parAn:"Rythme annuel", ecart:"Écart",
  saisieReleve:"Nouveau relevé", saisieFacture:"Nouvelle facture",
  saisieFactureS:"La facture ne sert qu'à donner les prix. Ses dates n'ont pas besoin de coller aux relevés.",
@@ -664,8 +670,15 @@ fr:{
  reprendreEauS:"Va chercher les relevés et les factures enregistrés par l'ancienne page eau de ce navigateur, sans y toucher.",
  reprisFait:"Reprise faite : {a} relevés et {f} factures ajoutés.",
  reprisRien:"Aucune donnée de l'ancienne page eau n'a été trouvée dans ce navigateur.",
- avertTva:"Dans le détail de la facture d'eau, la colonne « Prix unitaire » est hors taxes. Le chiffre juste est le prix au litre imprimé tout en bas.",
- avertElec:"Les prix du kWh et l'abonnement se lisent hors taxes sur la facture EDF. La TVA est appliquée ensuite par l'outil.",
+
+ importPdfBouton:"Importer le PDF de la facture",
+ importPdfAide:"Les prix et montants sont lus dans le PDF et placés dans les champs ci-dessous. Vérifiez-les avant d'enregistrer.",
+ collerTexte:"Pas de PDF ? Coller le texte de la facture",
+ secFacture:"La facture", secConso:"Consommation, prix hors taxes", secTaxes:"Taxe et abonnement, hors taxes",
+ secTotal:"Total de la facture", secReglages:"Réglages rarement modifiés",
+ lDu:"Du", lAu:"Au", lHC:"Heures creuses, €/kWh", lHP:"Heures pleines, €/kWh", lKwh:"kWh facturés",
+ lAccise:"Accise, €/kWh", lCta:"CTA, €", lAbo:"Abonnement, €", lMontant:"Montant à payer, TTC",
+ resumeTva:"TVA {x} %", partsCourt:"Parts {x}",
 
  ctrlBloque:"Enregistrement refusé, il faut d'abord corriger :",
  ctrlFutur:"Le relevé du {x} est daté dans le futur.",
@@ -698,7 +711,7 @@ fr:{
  avisPied:"Sur la période, le compteur général a relevé {g} et la somme des quatre logements {s}. La différence de {e} est répartie entre les logements proportionnellement à leur consommation. Prix issu de la {f}. Relevés de tous les compteurs et facture du fournisseur disponibles sur demande.",
  avisPiedSansGen:"Sur la période, la répartition s'appuie sur les seuls sous-compteurs des logements, dont la somme est de {s}. Prix issu de la {f}. Relevés de tous les compteurs et facture du fournisseur disponibles sur demande.",
 
- importFichier:"Choisir un fichier", relirePdf:"Relire le PDF joint",
+ relirePdf:"Relire le PDF joint",
  relireFait:"Champs vides complétés depuis le PDF joint : {x}. Vérifiez avant d'enregistrer.",
  relireRien:"Le PDF joint n'apporte rien de plus que ce qui est déjà saisi.",
  importColler:"Collez ici le texte copié depuis la facture",
@@ -708,9 +721,8 @@ fr:{
  importPdfCode:"Le texte de ce PDF est écrit avec une police à encodage propre, que je ne sais pas relire. Ouvrez le PDF, sélectionnez tout, copiez, puis collez ci-dessous : votre lecteur, lui, sait le déchiffrer.",
  importPdfInconnu:"Texte lu, {n} caractères, mais aucun montant reconnu. Il apparaît ci-dessous : complétez les champs à la main.",
  luLitre:"prix au litre", luFixe:"abonnement", luMontant:"montant total", luVolume:"consommation",
- luPeriode:"période", luHC:"prix heures creuses", luHP:"prix heures pleines",
+ luPeriode:"période", luDate:"date", luHC:"prix heures creuses", luHP:"prix heures pleines",
  luAccise:"taxe sur l'électricité", luCta:"CTA", luKva:"puissance",
- voirTarif:"d'où viennent ces prix", masquerTarif:"masquer le détail",
  phraseEcart:"Le compteur général a relevé {g} contre {s} pour la somme des logements, soit {e} {sens}, {p} %.",
  deMoins:"de moins", dePlus:"de plus",
  pdfJoint:"Facture d'origine", pdfOuvrir:"Ouvrir dans un onglet",
@@ -812,7 +824,7 @@ uk:{
  aRegler:"До сплати", total:"Разом", totalARegler:"Разом до сплати",
 
  histTarifs:"Історія тарифів",
- facture:"Рахунок", dateFacture:"Дата", periode:"Період рахунку",
+ facture:"Рахунок", dateFacture:"Дата рахунку", periode:"Період рахунку",
  evolution:"Зміна", parAn:"Річний темп", ecart:"Розбіжність",
  saisieReleve:"Новий показник", saisieFacture:"Новий рахунок",
  saisieFactureS:"Рахунок потрібен лише для цін. Його дати не мусять збігатися з датами показників.",
@@ -877,8 +889,15 @@ uk:{
  reprendreEauS:"Забирає показники та рахунки, збережені старою сторінкою води в цьому браузері, не змінюючи їх.",
  reprisFait:"Перенесено: {a} показників і {f} рахунків.",
  reprisRien:"У цьому браузері не знайдено даних старої сторінки води.",
- avertTva:"У деталізації рахунку за воду колонка «Ціна за одиницю» подана без податків. Правильне число — ціна за літр, надрукована внизу.",
- avertElec:"Ціни за кВт·год та абонплата в рахунку EDF подані без податків. ПДВ додає сам застосунок.",
+
+ importPdfBouton:"Імпортувати PDF рахунку",
+ importPdfAide:"Ціни та суми зчитуються з PDF і підставляються в поля нижче. Перевірте їх перед збереженням.",
+ collerTexte:"Немає PDF? Вставте текст рахунку",
+ secFacture:"Рахунок", secConso:"Споживання, ціни без ПДВ", secTaxes:"Податок і абонплата, без ПДВ",
+ secTotal:"Сума рахунку", secReglages:"Налаштування, які рідко змінюються",
+ lDu:"З", lAu:"По", lHC:"Нічний тариф, €/кВт·год", lHP:"Денний тариф, €/кВт·год", lKwh:"кВт·год у рахунку",
+ lAccise:"Акциз, €/кВт·год", lCta:"CTA, €", lAbo:"Абонплата, €", lMontant:"Сума до сплати, з ПДВ",
+ resumeTva:"ПДВ {x} %", partsCourt:"Частки {x}",
 
  ctrlBloque:"Збереження відхилено, спочатку виправте:",
  ctrlFutur:"Показник за {x} датований майбутнім числом.",
@@ -911,7 +930,7 @@ uk:{
  avisPied:"За період загальний лічильник зафіксував {g}, а сума чотирьох помешкань — {s}. Різниця {e} розподіляється між помешканнями пропорційно до їхнього споживання. Ціна взята з рахунку: {f}. Показники всіх лічильників і рахунок постачальника надаються на запит.",
  avisPiedSansGen:"За цей період розподіл спирається лише на лічильники помешкань, їхня сума — {s}. Ціна взята з рахунку: {f}. Показники всіх лічильників і рахунок постачальника надаються на запит.",
 
- importFichier:"Вибрати файл", relirePdf:"Перечитати доданий PDF",
+ relirePdf:"Перечитати доданий PDF",
  relireFait:"Порожні поля заповнено з доданого PDF: {x}. Перевірте перед збереженням.",
  relireRien:"Доданий PDF не містить нічого, чого ще немає у формі.",
  importColler:"Вставте сюди текст, скопійований із рахунку",
@@ -921,9 +940,8 @@ uk:{
  importPdfCode:"Текст цього PDF записано шрифтом із власним кодуванням, якого я не можу прочитати. Відкрийте PDF, виділіть усе, скопіюйте та вставте нижче: ваша програма для перегляду вміє його розшифрувати.",
  importPdfInconnu:"Текст прочитано, {n} символів, але жодної суми не розпізнано. Він показаний нижче: заповніть поля вручну.",
  luLitre:"ціна за літр", luFixe:"абонплата", luMontant:"загальна сума", luVolume:"обсяг",
- luPeriode:"період", luHC:"ціна нічного тарифу", luHP:"ціна денного тарифу",
+ luPeriode:"період", luDate:"дата", luHC:"ціна нічного тарифу", luHP:"ціна денного тарифу",
  luAccise:"податок на електрику", luCta:"внесок за передачу", luKva:"потужність",
- voirTarif:"звідки ці ціни", masquerTarif:"сховати деталі",
  phraseEcart:"Загальний лічильник зафіксував {g} проти {s} за сумою помешкань, тобто на {e} {sens}, {p} %.",
  deMoins:"менше", dePlus:"більше",
  pdfJoint:"Оригінал рахунку", pdfOuvrir:"Відкрити у вкладці",
@@ -1629,7 +1647,6 @@ function anomaliesDe(R, fl=FL){
 }
 
 /* ── vue 1 : répartition ─────────────────────────────── */
-let detailTarif = false;
 
 /* Signe explicite : « + 12 » et « − 12 » se lisent, « -12 » se rate. */
 const signe = (v, f=FL) => (v < 0 ? '− ' : '+ ') + qte(Math.abs(v), f);
@@ -1705,15 +1722,6 @@ function enTeteTarif(r){
     ${r.TP.accise > 0 ? `<th>${t('accise')}${mt}</th>` : ''}
     <th>${t('partPeriode')}</th>
     <th>${fl === 'elec' ? t('aboCta') : t('abonnement')}${mt}</th></tr>`;
-}
-function tableTarif(r){
-  const cellules = {
-    td: v => `<td class="num">${v}</td>`,
-    tr: (cl, contenu) => `<tr${cl?` class="${cl}"`:''}>${contenu}</tr>`
-  };
-  return `<div class="scroll" style="margin-bottom:16px"><table>
-    <thead>${enTeteTarif(r)}</thead>
-    <tbody>${lignesTarif(r, cellules)}</tbody></table></div>`;
 }
 
 function quantiteDetail(v, fl){
@@ -1804,12 +1812,7 @@ function carteLogement(r, l, i, statique){
                  : `<input class="edit nom" data-nom="${l.id}" value="${esc(l.nom)}">`}
     </div>
     <div class="body">
-      ${fl === 'elec'
-        ? `<div class="datescarte">${t('duAu',{a:dateFr(r.A.date), b:dateFr(r.B.date)})}</div>`
-        : `<div class="kv"><span>${t('surface')}</span>
-             <b>${statique ? nf(l.surface,0)
-               : `<input class="edit surf num" type="number" step="1" min="0" data-surf="${l.id}"
-                    value="${l.surface!=null?l.surface:''}">`} m²</b></div>`}
+      <div class="datescarte">${t('duAu',{a:dateFr(r.A.date), b:dateFr(r.B.date)})}</div>
       ${blocCompteurs(l, r)}
       ${aDeduction ? `<div class="kv"><span>${t('releveCompteur')}</span>
         <b class="num">${qte(cads.reduce((s,x)=>s+l.brut[x],0), fl)}</b></div>
@@ -1826,7 +1829,7 @@ function carteLogement(r, l, i, statique){
       ${detailMontants(r, l, p)}
       ${p.ht ? `<div class="kv gras"><span>${t('totalHT')}</span>
         <b class="num">${eur(p.sousTotal)}</b></div>
-      <div class="kv"><span>${t('avisTvaL',{x:nf(r.TP.tva,0)})}</span>
+      <div class="kv detail"><span>${t('avisTvaL',{x:nf(r.TP.tva,0)})}</span>
         <b class="num">${eur(p.tva)}</b></div>` : ''}
     </div>
     <div class="foot" style="background:var(${cb})"><div><div class="lab">${t('aRegler')}</div>
@@ -1886,8 +1889,6 @@ function vueRepartition(){
         <select id="s-per">${toutes.map((p,k)=>
           `<option value="${k}" ${k===courant?'selected':''}>${p.valide?'':'⚠ '}${p.d} ${t('jours')} · ${dateFr(p.A.date)} → ${dateFr(p.B.date)}</option>`
         ).join('')}</select></label></div>
-    <p class="tarifLigne"><a href="#" id="t-detail">${detailTarif ? t('masquerTarif') : t('voirTarif')}</a></p>
-    ${detailTarif ? tableTarif(r) : ''}
     ${r.alertes.filter(a=> a.t === 'err').map(a=>`<div class="msg err">${a.m}</div>`).join('')}
     ${grilleCartes(r, false)}
     <div class="total"><span>${t('totalARegler')}</span><b class="num">${eur(r.totalRefacture)}</b></div>
@@ -1910,8 +1911,6 @@ function vueRepartition(){
   $('#vue-repartition').innerHTML = html;
   habillerSelects($('#vue-repartition'));
   brancherLogements($('#vue-repartition'));
-  const td = $('#t-detail');
-  if(td) td.onclick = e => { e.preventDefault(); detailTarif = !detailTarif; vueRepartition(); };
   const sp = $('#s-per');
   if(sp) sp.onchange = ()=>{
     const p = toutes[+sp.value]; if(!p) return;
@@ -1932,12 +1931,6 @@ function brancherLogements(racine){
       if(cs.length === 1) cs[0].nom = l.nom;
     }
     sauver(); rafraichir();
-  });
-  racine.querySelectorAll('[data-surf]').forEach(i=> i.onchange = ()=>{
-    const l = S.logements.find(x=>x.id===i.dataset.surf); if(!l) return;
-    marquer(l);
-    const v = parseFloat(String(i.value).replace(',','.'));
-    l.surface = isNaN(v)||v<0 ? 0 : v; sauver(); rafraichir();
   });
 }
 
@@ -2570,83 +2563,90 @@ function brancherRelev(){
 
 function formFac(){
   const fl = FL;
-  const commun = `<div class="grid g2">
-      <div><label>${t('libelle')}</label><input type="text" id="fac-lib"></div>
-      <div><label>${t('dateFacture')}</label><input type="date" id="fac-date"></div>
-      <div><label>${t('debutPeriode')}</label><input type="date" id="fac-debut"></div>
-      <div><label>${t('finPeriode')}</label><input type="date" id="fac-fin"></div>
-    </div>`;
-  const prix = fl === 'eau'
-    ? `<h4>${t('prixFac')}</h4>
-       <div class="grid g2">
-         <div><label>${t('champLitre')}</label>
-           <input type="number" id="fac-litre" step="0.00001" min="0" placeholder="0.00585"></div>
-         <div><label>${t('champM3')}</label>
-           <input type="number" id="fac-prix" step="0.0001" min="0" placeholder="5.85"></div>
-         <div><label>${t('champHT')}</label>
-           <input type="number" id="fac-ht" step="0.0001" min="0" placeholder="5.31"></div>
-         <div><label>${t('champTva')}</label>
-           <input type="number" id="fac-tva" step="0.01" min="0" placeholder="7.63"></div>
-       </div>
-       <div class="grid g4" style="margin-top:12px">
-         <div><label>${t('champMontant')}</label><input type="number" id="fac-montant" step="0.01" min="0"></div>
-         <div><label>${t('champVolume')}</label><input type="number" id="fac-volume" step="0.001" min="0"></div>
-         <div><label>${t('champAboTtc')}</label><input type="number" id="fac-fixe" step="0.01" min="0"></div>
-         <div><label>${t('aboSemestres')}</label><select id="fac-sem">
-           <option value="1">1</option><option value="2">2</option></select></div>
-       </div>`
-    : `<h4>${t('prixFac')}</h4>
-       <div class="grid g2">
-         <div><label>${t('champHC')}</label>
-           <input type="number" id="fac-hc" step="0.00001" min="0" placeholder="0.1007"></div>
-         <div><label>${t('champHP')}</label>
-           <input type="number" id="fac-hp" step="0.00001" min="0" placeholder="0.1412"></div>
-       </div>
-       <div class="grid g4" style="margin-top:12px">
-         <div><label>${t('champAccise')}</label>
-           <input type="number" id="fac-accise" step="0.00001" min="0" placeholder="0.03085"></div>
-         <div><label>${t('champCta')}</label><input type="number" id="fac-cta" step="0.01" min="0"></div>
-         <div><label>${t('champAbo')}</label><input type="number" id="fac-fixe" step="0.01" min="0"></div>
-         <div><label>${t('champTva')}</label><input type="number" id="fac-tva" step="0.01" min="0" placeholder="20"></div>
-       </div>
-       <div class="grid g2" style="margin-top:12px">
-         <div><label>${t('champKva')}</label><input type="number" id="fac-kva" step="1" min="0" placeholder="24"></div>
-         <div><label>${t('champVolume')}</label>
-           <input type="number" id="fac-volume" step="1" min="0" placeholder="1030"></div>
-         <div><label>${t('champMontant')}</label>
-           <input type="number" id="fac-montant" step="0.01" min="0" placeholder="276.62"></div>
-       </div>`;
   const parts = S.parts[fl] || {};
-  return `<div id="fac-form">
-    <div class="import">
-      <div class="row" style="margin-top:0">
-        <button class="ghost" id="fac-fichier-btn">${t('importFichier')}</button>
-        <input type="file" id="fac-fichier" hidden>
-        ${aPdf(S.factures.find(x=>x.id===facEdit))
-          ? `<button class="ghost" id="fac-relire">${t('relirePdf')}</button>` : ''}
-      </div>
-      <textarea id="fac-coller" rows="3" placeholder="${t('importColler')}"></textarea>
+  const champ = (id, lab, pas, extra) => `<div><label for="${id}">${lab}</label>
+    <input type="number" inputmode="decimal" id="${id}" step="${pas}" min="0"${extra || ''}></div>`;
+  const facture = aPdf(S.factures.find(x=>x.id===facEdit));
+  const importer = `<div class="import">
+      <button class="act large" id="fac-fichier-btn">${t('importPdfBouton')}</button>
+      <input type="file" id="fac-fichier" accept="application/pdf,.pdf,text/plain" hidden>
+      ${facture ? `<button class="ghost large" id="fac-relire">${t('relirePdf')}</button>` : ''}
+      <p class="aide">${t('importPdfAide')}</p>
+      <details class="coller"><summary>${t('collerTexte')}</summary>
+        <textarea id="fac-coller" rows="3" placeholder="${t('importColler')}"></textarea></details>
       <div id="fac-lu"></div>
-    </div>
-    <div class="msg info">${t(fl==='eau'?'avertTva':'avertElec')}</div>
-    ${commun}${prix}
-    <div class="grid g2" style="margin-top:12px">
-      <div><label>${t('repartAbo')}</label><select id="fac-fixe-mode">
-        <option value="egales">${t('rEgales')}</option>
-        <option value="surface">${t('rSurface')}</option>
-        <option value="prorata">${t('rConso')}</option>
-        <option value="manuel">${t('rManuel')}</option>
-        <option value="aucune">${t('rAucune')}</option></select></div>
-      <div><label>${t('prixRetenu')}</label><input type="text" id="fac-prix-calc" readonly tabindex="-1"></div>
-    </div>
-    <div id="fac-parts" hidden>
-      <h4>${t('partsManuelles')}</h4>
-      <div class="grid g4">${S.logements.map(l=>
-        `<div><label>${esc(l.nom)}</label>
-          <input type="number" class="num" step="0.01" min="0" data-part="${l.id}"
-                 value="${parts[l.id] != null ? parts[l.id] : ''}"></div>`).join('')}</div>
-      <p class="englobe" id="fac-parts-somme"></p>
-    </div>
+    </div>`;
+  const dates = `<fieldset class="rubrique"><legend>${t('secFacture')}</legend>
+      <div class="duo">
+        <div><label for="fac-debut">${t('lDu')}</label><input type="date" id="fac-debut"></div>
+        <div><label for="fac-fin">${t('lAu')}</label><input type="date" id="fac-fin"></div>
+        <div><label for="fac-date">${t('dateFacture')}</label><input type="date" id="fac-date"></div>
+      </div></fieldset>`;
+  const repartition = `<div class="duo">
+        <div><label for="fac-lib">${t('libelle')}</label><input type="text" id="fac-lib"></div>
+        <div><label for="fac-fixe-mode">${t('repartAbo')}</label><select id="fac-fixe-mode">
+          <option value="egales">${t('rEgales')}</option>
+          <option value="surface">${t('rSurface')}</option>
+          <option value="prorata">${t('rConso')}</option>
+          <option value="manuel">${t('rManuel')}</option>
+          <option value="aucune">${t('rAucune')}</option></select></div>
+      </div>
+      <div id="fac-parts" hidden>
+        <h4>${t('partsManuelles')}</h4>
+        <div class="duo">${S.logements.map(l=>
+          `<div><label>${esc(l.nom)}</label>
+            <input type="number" inputmode="decimal" class="num" step="0.01" min="0" data-part="${l.id}"
+                   value="${parts[l.id] != null ? parts[l.id] : ''}"></div>`).join('')}</div>
+        <p class="englobe" id="fac-parts-somme"></p>
+      </div>`;
+  const corps = fl === 'eau'
+    ? `<fieldset class="rubrique"><legend>${t('prixFac')}</legend>
+       <div class="duo">
+         ${champ('fac-litre', t('champLitre'), '0.00001')}
+         ${champ('fac-prix', t('champM3'), '0.0001')}
+         ${champ('fac-ht', t('champHT'), '0.0001')}
+         ${champ('fac-volume', t('champVolume'), '0.001')}
+       </div></fieldset>
+       <fieldset class="rubrique"><legend>${t('secTotal')}</legend>
+       <div class="duo">
+         ${champ('fac-montant', t('champMontant'), '0.01')}
+         ${champ('fac-fixe', t('champAboTtc'), '0.01')}
+       </div></fieldset>
+       <details class="reglages" id="fac-reglages"><summary>${t('secReglages')}<span id="fac-resume"></span></summary>
+         <div class="duo">
+           ${champ('fac-tva', t('champTva'), '0.01')}
+           <div><label for="fac-sem">${t('aboSemestres')}</label><select id="fac-sem">
+             <option value="1">1</option><option value="2">2</option></select></div>
+         </div>
+         ${repartition}
+         <div><label>${t('prixRetenu')}</label><input type="text" id="fac-prix-calc" readonly tabindex="-1"></div>
+       </details>`
+    : `<fieldset class="rubrique"><legend>${t('secConso')}</legend>
+       <div class="duo">
+         ${champ('fac-hc', t('lHC'), '0.00001')}
+         ${champ('fac-hp', t('lHP'), '0.00001')}
+         ${champ('fac-volume', t('lKwh'), '1')}
+       </div></fieldset>
+       <fieldset class="rubrique"><legend>${t('secTaxes')}</legend>
+       <div class="duo">
+         ${champ('fac-accise', t('lAccise'), '0.00001')}
+         ${champ('fac-cta', t('lCta'), '0.01')}
+         ${champ('fac-fixe', t('lAbo'), '0.01')}
+       </div></fieldset>
+       <fieldset class="rubrique"><legend>${t('secTotal')}</legend>
+       <div class="duo">${champ('fac-montant', t('lMontant'), '0.01')}</div></fieldset>
+       <details class="reglages" id="fac-reglages"><summary>${t('secReglages')}<span id="fac-resume"></span></summary>
+         <div class="duo">
+           ${champ('fac-tva', t('champTva'), '0.01')}
+           ${champ('fac-kva', t('champKva'), '1')}
+         </div>
+         ${repartition}
+         <input type="hidden" id="fac-prix-calc">
+       </details>`;
+  return `<div id="fac-form" class="formfac">
+    ${importer}
+    ${dates}
+    ${corps}
   </div>`;
 }
 
@@ -2683,6 +2683,17 @@ function majPrix(){
       const v = parseFloat(String(i.value).replace(',','.')); if(!isNaN(v)) s += v; });
     $('#fac-parts-somme').textContent = t('partsSomme',{x:nf(s,1)})
       + (Math.abs(s-100) > 0.05 ? ' · ' + t('partsPasCent') : '');
+    if(Math.abs(s-100) > 0.05 && $('#fac-reglages')) $('#fac-reglages').open = true;
+  }
+  const resume = $('#fac-resume');
+  if(resume){
+    const tva = num($('#fac-tva')), kva = $('#fac-kva') ? num($('#fac-kva')) : null;
+    const mode = $('#fac-fixe-mode').value;
+    const repart = manuel
+      ? t('partsCourt',{x:[...document.querySelectorAll('#fac-parts [data-part]')].map(i=> i.value || '0').join(' / ') + ' %'})
+      : t({egales:'rEgales', surface:'rSurface', prorata:'rConso', aucune:'rAucune'}[mode]);
+    resume.textContent = [tva != null ? t('resumeTva',{x:nf(tva, tva % 1 ? 2 : 0)}) : '',
+      kva ? nf(kva,0) + ' kVA' : '', repart].filter(Boolean).join(' · ');
   }
 }
 function chargerFac(f){
@@ -2737,6 +2748,7 @@ function brancherFac(){
     pose('#fac-hc', r.hc, 'champHC');   pose('#fac-hp', r.hp, 'champHP');
     pose('#fac-accise', r.accise, 'champAccise');
     pose('#fac-cta', r.cta, 'champCta'); pose('#fac-kva', r.kva, 'champKva');
+    pose('#fac-date', r.date, 'dateFacture');
     pose('#fac-debut', r.debut, 'debutPeriode');
     pose('#fac-fin', r.fin, 'finPeriode');
     if(r.fin && !seulementVide){
@@ -3468,6 +3480,9 @@ function analyserFacture(txt, fl){
   const versISO = d => { const [j,mo,a] = d.split('/');
     return (a.length === 2 ? '20'+a : a) + '-' + mo.padStart(2,'0') + '-' + j.padStart(2,'0'); };
 
+  if((m = T2.match(new RegExp('Facture\\s+du\\s*'+DATE,'i'))))
+    { out.date = versISO(m[1]); out.trouves.push('luDate'); }
+
   // période réellement consommée, lue sur les lignes de consommation
   if((m = bConso.match(new RegExp('du\\s*'+DATE+'\\s*au\\s*'+DATE,'i')))){
     out.debut = versISO(m[1]); out.fin = versISO(m[2]);
@@ -3521,7 +3536,7 @@ function analyserFacture(txt, fl){
      lirait comme un seul montant. */
   const ligneTTC = (T2.match(/^.*Total\s+facture\s+TTC.*$/im) || [])[0];
   if(ligneTTC){
-    const sommes = ligneTTC.match(/(?<![\d,.\/])\d{1,3}(?:[  ]\d{3})*,\d{2}/g);
+    const sommes = ligneTTC.match(/(?<![\d,.\/])\d{1,3}(?:[  \u202f]?\d{3})*,\d{2}/g);
     if(sommes){ out.montant = nbFac(sommes[sommes.length-1]); out.trouves.push('luMontant'); }
   }
 
