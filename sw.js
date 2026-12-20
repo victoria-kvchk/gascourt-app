@@ -14,7 +14,7 @@
  *    arrière-plan. L'app s'ouvre instantanément et la mise à jour est prise au
  *    lancement suivant, ce qui vaut mieux qu'une attente au démarrage.
  */
-const VERSION = 'b0900456e414';
+const VERSION = '6644dff55f32';
 const RESERVE = 'gascourt-' + VERSION;
 const PIECES = ['./', './index.html', './manifest.webmanifest',
                 './icone-180.png?v=2e06db85', './icone-192.png?v=2e06db85', './icone-512.png?v=2e06db85'];

@@ -2246,7 +2246,7 @@ function envoyerCarte(bouton){
   catch(e){ return alert(t('envoiEchec')); }
   const fichier = new File([image], nom, {type:'image/png'});
   if(navigator.canShare && navigator.canShare({files:[fichier]})){
-    navigator.share({files:[fichier], title:l.nom}).catch(e=>{
+    navigator.share({files:[fichier]}).catch(e=>{
       if(e && e.name !== 'AbortError') telechargerImage(image, nom);
     });
   }else telechargerImage(image, nom);
