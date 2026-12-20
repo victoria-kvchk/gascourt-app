@@ -106,6 +106,9 @@
   .lgt .ico{width:26px; height:26px; border-radius:7px; display:flex; align-items:center;
            justify-content:center; font-size:14px; color:#fff; flex:none}
   .lgt .top b{font-size:15px; letter-spacing:-.01em}
+  .lgt button.ico{border:none; padding:0; cursor:pointer; transition:transform .12s, filter .12s}
+  .lgt button.ico:hover{filter:brightness(1.12); transform:scale(1.08)}
+  .lgt button.ico:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
   .lgt .body{padding:12px 14px; flex:1}
   .kv{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:4px 0;
       align-items:baseline}
@@ -678,7 +681,7 @@ fr:{
  secTotal:"Total de la facture", secReglages:"Réglages rarement modifiés",
  lDu:"Du", lAu:"Au", lHC:"Heures creuses, €/kWh", lHP:"Heures pleines, €/kWh", lKwh:"kWh facturés",
  lAccise:"Accise, €/kWh", lCta:"CTA, €", lAbo:"Abonnement, €", lMontant:"Montant à payer, TTC",
- resumeTva:"TVA {x} %", partsCourt:"Parts {x}",
+ resumeTva:"TVA {x} %", envoyerA:"Envoyer la fiche à {x}", envoiEchec:"L'image de la fiche n'a pas pu être créée sur cet appareil. Utilisez « Imprimer le décompte complet » à la place.", partsCourt:"Parts {x}",
 
  ctrlBloque:"Enregistrement refusé, il faut d'abord corriger :",
  ctrlFutur:"Le relevé du {x} est daté dans le futur.",
@@ -798,7 +801,7 @@ uk:{
  cadU:"Споживання", cadHC:"Нічний тариф", cadHP:"Денний тариф",
  cadHCcourt:"Нічний", cadHPcourt:"Денний",
  prixUnitEau:"Ціна за м³ із ПДВ", prixUnitElec:"Ціна за кВт·год без ПДВ",
- uHT:"без ПДВ", uTTC:"із ПДВ", totalHT:"Разом без податків",
+ uHT:"без ПДВ", uTTC:"із ПДВ", totalHT:"Разом без ПДВ",
  compteurGen:"Загальний лічильник", compteurGenFac:"Лічильник EDF (загальний)",
  errGeneralRequis:"Зніміть також показники лічильника EDF: саме він дозволяє розподілити між помешканнями електроенергію, яку не вимірює жоден лічильник помешкань.",
  indexAbsentCalc:"Для лічильника {x} не введено показник на {da} або на {db}. У цьому розрахунку його споживання враховано як нуль: доповніть показники, перш ніж надсилати.",
@@ -837,7 +840,7 @@ uk:{
  periodeInvalide:"Показники суперечливі, див. перевірку під таблицею показників.",
 
  champLitre:"Ціна за літр без абонплати, з ПДВ", champM3:"Ціна за м³ без абонплати, з ПДВ",
- champHT:"Ціна за м³ без абонплати, без ПДВ", champTva:"ПДВ до ціни без податку (%)",
+ champHT:"Ціна за м³ без абонплати, без ПДВ", champTva:"Ставка ПДВ (%)",
  champHC:"Ціна кВт·год за нічним тарифом, без ПДВ", champHP:"Ціна кВт·год за денним тарифом, без ПДВ",
  champAccise:"Податок на електрику, так званий акциз, € без ПДВ за кВт·год",
  champCta:"Внесок за передачу (CTA), € без ПДВ",
@@ -897,7 +900,7 @@ uk:{
  secTotal:"Сума рахунку", secReglages:"Налаштування, які рідко змінюються",
  lDu:"З", lAu:"По", lHC:"Нічний тариф, €/кВт·год", lHP:"Денний тариф, €/кВт·год", lKwh:"кВт·год у рахунку",
  lAccise:"Акциз, €/кВт·год", lCta:"CTA, €", lAbo:"Абонплата, €", lMontant:"Сума до сплати, з ПДВ",
- resumeTva:"ПДВ {x} %", partsCourt:"Частки {x}",
+ resumeTva:"ПДВ {x} %", envoyerA:"Надіслати картку: {x}", envoiEchec:"Не вдалося створити зображення картки на цьому пристрої. Скористайтеся «Друк повного розрахунку».", partsCourt:"Частки {x}",
 
  ctrlBloque:"Збереження відхилено, спочатку виправте:",
  ctrlFutur:"Показник за {x} датований майбутнім числом.",
@@ -925,7 +928,7 @@ uk:{
  avisAboConso:"Частка абонплати {t} €, пропорційно до споживання",
  avisAboManuel:"Частка абонплати {t} €, погоджена частка {p} %",
  avisAccise:"Податок на електрику, {v} по {p} €",
- avisTvaL:"ПДВ {x} %", avisHT:"Проміжна сума без податків",
+ avisTvaL:"ПДВ {x} %", avisHT:"Проміжна сума без ПДВ",
  avisTotal:"Сума до сплати",
  avisPied:"За період загальний лічильник зафіксував {g}, а сума чотирьох помешкань — {s}. Різниця {e} розподіляється між помешканнями пропорційно до їхнього споживання. Ціна взята з рахунку: {f}. Показники всіх лічильників і рахунок постачальника надаються на запит.",
  avisPiedSansGen:"За цей період розподіл спирається лише на лічильники помешкань, їхня сума — {s}. Ціна взята з рахунку: {f}. Показники всіх лічильників і рахунок постачальника надаються на запит.",
@@ -1807,7 +1810,9 @@ function carteLogement(r, l, i, statique){
   const aDeduction = cads.some(x=> l.deduction[x] > 0);
   return `<div class="lgt">
     <div class="top" style="background:var(${cb})">
-      <div class="ico" style="background:var(${cv})">${ico('maison',15)}</div>
+      ${statique ? `<div class="ico" style="background:var(${cv})">${ico('maison',15)}</div>`
+        : `<button type="button" class="ico envoyer" data-envoyer="${l.id}" style="background:var(${cv})"
+             title="${esc(t('envoyerA',{x:l.nom}))}" aria-label="${esc(t('envoyerA',{x:l.nom}))}">${ico('maison',15)}</button>`}
       ${statique ? `<b>${esc(l.nom)}</b>`
                  : `<input class="edit nom" data-nom="${l.id}" value="${esc(l.nom)}">`}
     </div>
@@ -1920,6 +1925,7 @@ function vueRepartition(){
 
 /* Nom et surface se modifient directement sur les cartes. */
 function brancherLogements(racine){
+  racine.querySelectorAll('[data-envoyer]').forEach(b=> b.onclick = ()=> envoyerCarte(b));
   racine.querySelectorAll('[data-nom]').forEach(i=> i.onchange = ()=>{
     const l = S.logements.find(x=>x.id===i.dataset.nom); if(!l) return;
     marquer(l); l.nom = i.value.trim() || l.nom;
@@ -2091,6 +2097,167 @@ function avisPour(r, l){
 }
 
 window.onafterprint = ()=> { $('#impression').innerHTML = ''; };
+
+function couleurVisible(c){
+  const m = String(c).match(/rgba?\(([^)]+)\)/);
+  if(!m) return c && c !== 'transparent';
+  const p = m[1].split(/[ ,\/]+/).filter(Boolean);
+  return p.length < 4 || parseFloat(p[3]) > 0;
+}
+function rayonDe(cs, w, h){
+  const v = cs.borderTopLeftRadius || '0';
+  return Math.min(v.endsWith('%') ? Math.min(w, h) * parseFloat(v) / 100 : parseFloat(v) || 0, w / 2, h / 2);
+}
+function cheminArrondi(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function policeDe(cs){
+  return `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+}
+function dessinerTexte(g, texte, rect, cs, X, Y){
+  g.font = policeDe(cs);
+  g.fillStyle = cs.color;
+  g.textBaseline = 'middle';
+  if('letterSpacing' in g) g.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+  const t2 = (cs.textTransform === 'uppercase' ? texte.toUpperCase() : texte).replace(/\u202f/g, '\u00a0');
+  g.fillText(t2, X(rect.left), Y(rect.top + rect.height / 2));
+}
+function dessinerSvg(g, svg, X, Y){
+  const r = svg.getBoundingClientRect();
+  const vb = (svg.getAttribute('viewBox') || '0 0 24 24').split(/[ ,]+/).map(Number);
+  g.save();
+  g.translate(X(r.left), Y(r.top));
+  g.scale(r.width / vb[2], r.height / vb[3]);
+  svg.querySelectorAll('path, circle, rect, line, polyline').forEach(n=>{
+    const cs = getComputedStyle(n);
+    let p;
+    if(n.tagName === 'path') p = new Path2D(n.getAttribute('d'));
+    else if(n.tagName === 'circle'){ p = new Path2D(); p.arc(+n.getAttribute('cx'), +n.getAttribute('cy'), +n.getAttribute('r'), 0, Math.PI * 2); }
+    else if(n.tagName === 'rect'){ p = new Path2D(); p.rect(+n.getAttribute('x') || 0, +n.getAttribute('y') || 0, +n.getAttribute('width'), +n.getAttribute('height')); }
+    else if(n.tagName === 'line'){ p = new Path2D(); p.moveTo(+n.getAttribute('x1'), +n.getAttribute('y1')); p.lineTo(+n.getAttribute('x2'), +n.getAttribute('y2')); }
+    else { p = new Path2D('M' + n.getAttribute('points')); }
+    if(couleurVisible(cs.fill) && cs.fill !== 'none'){ g.fillStyle = cs.fill; g.fill(p); }
+    if(couleurVisible(cs.stroke) && cs.stroke !== 'none'){
+      g.strokeStyle = cs.stroke; g.lineWidth = parseFloat(cs.strokeWidth) || 1;
+      g.lineCap = cs.strokeLinecap; g.lineJoin = cs.strokeLinejoin; g.stroke(p);
+    }
+  });
+  g.restore();
+}
+
+function carteEnImage(carte){
+  const racine = document.documentElement, zoomAvant = racine.style.zoom;
+  racine.style.zoom = '1';
+  try{
+    const k = 3, marge = 14;
+    const base = carte.getBoundingClientRect();
+    const W = Math.ceil(base.width + marge * 2), H = Math.ceil(base.height + marge * 2);
+    const toile = document.createElement('canvas');
+    toile.width = W * k; toile.height = H * k;
+    const g = toile.getContext('2d');
+    g.scale(k, k);
+    g.fillStyle = getComputedStyle(document.body).backgroundColor;
+    g.fillRect(0, 0, W, H);
+    const X = x => x - base.left + marge, Y = y => y - base.top + marge;
+    const csCarte = getComputedStyle(carte);
+    const rCarte = rayonDe(csCarte, base.width, base.height);
+    g.save();
+    cheminArrondi(g, marge, marge, base.width, base.height, rCarte);
+    g.clip();
+    for(const el of [carte, ...carte.querySelectorAll('*')]){
+      if(el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+      const cs = getComputedStyle(el);
+      if(cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if(!r.width || !r.height) continue;
+      if(el.tagName.toLowerCase() === 'svg'){ dessinerSvg(g, el, X, Y); continue; }
+      if(couleurVisible(cs.backgroundColor)){
+        g.fillStyle = cs.backgroundColor;
+        cheminArrondi(g, X(r.left), Y(r.top), r.width, r.height, rayonDe(cs, r.width, r.height));
+        g.fill();
+      }
+      const cotes = ['Top','Right','Bottom','Left'].map(c=>({c, l:parseFloat(cs['border'+c+'Width']) || 0,
+        coul:cs['border'+c+'Color'], style:cs['border'+c+'Style']}))
+        .filter(b=> b.l > 0 && b.style !== 'none' && couleurVisible(b.coul));
+      if(cotes.length === 4 && el !== carte){
+        g.strokeStyle = cotes[0].coul; g.lineWidth = cotes[0].l;
+        cheminArrondi(g, X(r.left) + cotes[0].l / 2, Y(r.top) + cotes[0].l / 2, r.width - cotes[0].l, r.height - cotes[0].l,
+          Math.max(0, rayonDe(cs, r.width, r.height) - cotes[0].l / 2));
+        g.stroke();
+      }else if(el !== carte) for(const b of cotes){
+        g.fillStyle = b.coul;
+        if(b.c === 'Top') g.fillRect(X(r.left), Y(r.top), r.width, b.l);
+        if(b.c === 'Bottom') g.fillRect(X(r.left), Y(r.bottom) - b.l, r.width, b.l);
+        if(b.c === 'Left') g.fillRect(X(r.left), Y(r.top), b.l, r.height);
+        if(b.c === 'Right') g.fillRect(X(r.right) - b.l, Y(r.top), b.l, r.height);
+      }
+      if(el.tagName === 'INPUT'){
+        const pl = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+        dessinerTexte(g, el.value, {left:r.left + pl, top:r.top, height:r.height}, cs, X, Y);
+      }
+    }
+    const marcheur = document.createTreeWalker(carte, NodeFilter.SHOW_TEXT);
+    const plage = document.createRange();
+    for(let n = marcheur.nextNode(); n; n = marcheur.nextNode()){
+      const parent = n.parentElement;
+      if(!parent || parent.closest('svg')) continue;
+      const cs = getComputedStyle(parent);
+      if(cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const brut = n.textContent, debut = brut.search(/\S/);
+      if(debut < 0) continue;
+      const fin = brut.length - (brut.length - brut.trimEnd().length);
+      plage.setStart(n, debut); plage.setEnd(n, fin);
+      const lignes = plage.getClientRects();
+      if(lignes.length === 1){ dessinerTexte(g, brut.slice(debut, fin), lignes[0], cs, X, Y); continue; }
+      for(const m of brut.matchAll(/[^ \t\n\r]+/g)){
+        plage.setStart(n, m.index); plage.setEnd(n, m.index + m[0].length);
+        const rects = plage.getClientRects();
+        if(rects.length) dessinerTexte(g, m[0], rects[0], cs, X, Y);
+      }
+    }
+    g.restore();
+    if(couleurVisible(csCarte.borderTopColor) && parseFloat(csCarte.borderTopWidth)){
+      const l = parseFloat(csCarte.borderTopWidth);
+      g.strokeStyle = csCarte.borderTopColor; g.lineWidth = l;
+      cheminArrondi(g, marge + l / 2, marge + l / 2, base.width - l, base.height - l, Math.max(0, rCarte - l / 2));
+      g.stroke();
+    }
+    const donnees = toile.toDataURL('image/png').split(',')[1];
+    const bin = atob(donnees), octets = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) octets[i] = bin.charCodeAt(i);
+    return new Blob([octets], {type:'image/png'});
+  }finally{
+    racine.style.zoom = zoomAvant;
+  }
+}
+
+function envoyerCarte(bouton){
+  const carte = bouton.closest('.lgt');
+  const l = S.logements.find(x=> x.id === bouton.dataset.envoyer);
+  if(!carte || !l) return;
+  const c = S.calcul[FL];
+  const fin = (relevesDe(FL).find(r=> r.id === c.fin) || {}).date || '';
+  const nom = ('Gascourt ' + t(FL === 'eau' ? 'fEau' : 'fElec') + ' ' + l.nom + ' ' + fin)
+    .replace(/[^\p{L}\p{N}]+/gu, '-') + '.png';
+  let image;
+  try{ image = carteEnImage(carte); }
+  catch(e){ return alert(t('envoiEchec')); }
+  const fichier = new File([image], nom, {type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[fichier]})){
+    navigator.share({files:[fichier], title:l.nom}).catch(e=>{
+      if(e && e.name !== 'AbortError') telechargerImage(image, nom);
+    });
+  }else telechargerImage(image, nom);
+}
+function telechargerImage(image, nom){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(image);
+  a.download = nom;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 4000);
+}
 
 /* ── vue 2 : consommation dans le temps ──────────────── */
 let granConso = 'period', partConso = '';
