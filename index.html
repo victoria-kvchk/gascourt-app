@@ -47,10 +47,13 @@
         transition:background .18s}
   .head h1{font-size:29px; margin:0 0 6px; letter-spacing:-.02em; line-height:1.15}
   .head p{margin:0; color:var(--ink-2); font-size:14.5px; max-width:62ch}
-  .langs{margin-left:auto; display:flex; gap:6px; flex:none}
-  .langs button{border:1px solid var(--line); background:var(--card); color:var(--ink-2);
-    padding:7px 15px; border-radius:99px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer}
-  .langs button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .langs{margin-left:auto; display:flex; gap:4px; flex:none; background:var(--page);
+    border:1px solid var(--line); border-radius:99px; padding:3px}
+  .langs button{border:none; background:none; color:var(--ink-2); min-width:44px;
+    padding:6px 12px; border-radius:99px; font:inherit; font-size:13.5px; font-weight:700;
+    letter-spacing:.04em; cursor:pointer; justify-content:center}
+  .langs button:hover{color:var(--ink)}
+  .langs button.on{background:var(--card); color:var(--accent); box-shadow:0 1px 3px rgba(17,24,39,.1)}
 
   /* bascule entre les deux fluides : c'est elle qui commande toute la page */
   .fluides{display:flex; gap:5px; background:var(--page); border:1px solid var(--line);
@@ -76,12 +79,12 @@
          justify-content:center; flex:none}
   .bhead h2{font-size:21px; margin:0 0 2px; letter-spacing:-.02em}
   .bhead p{margin:0; color:var(--ink-3); font-size:13.5px}
-  .perio{display:grid; grid-template-columns:auto 1fr; gap:2px 11px; align-items:center;
+  .perio{display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 11px; align-items:center;
     margin:0 0 0 auto; padding:10px 15px; border:1px solid var(--line); border-radius:13px;
     background:var(--card); cursor:pointer; text-transform:none; letter-spacing:0; min-width:340px}
   .perio .ic{grid-row:1/3; color:var(--ink-3); display:flex}
   .perio .lb{font-size:12px; color:var(--ink-3)}
-  .perio .ds{grid-column:2}
+  .perio .ds{grid-column:2; min-width:0}
   .perio .ds-b{border:none; background:none; padding:0; font-size:15px; font-weight:600}
   .perio .ds-b:hover{background:none}
   .perio:hover{border-color:var(--accent)}
@@ -90,7 +93,7 @@
   /* le nom de la facture garde ses mots ensemble tant que la place le permet */
   table td:first-child{text-wrap:balance}
   .tarifLigne{margin:0 0 14px; color:var(--ink-2); font-size:13.5px}
-  .tarifLigne a{color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); margin-left:8px}
+  .tarifLigne a{color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent)}
   .total{display:flex; align-items:baseline; justify-content:space-between; gap:16px;
     margin-top:16px; padding:14px 18px; background:var(--accent-soft); border-radius:12px}
   .total span{font-size:13px; color:var(--ink-2); text-transform:uppercase; letter-spacing:.05em; font-weight:600}
@@ -111,6 +114,9 @@
   .kv span{color:var(--ink-3); min-width:0}
   .kv b{font-weight:600; white-space:nowrap}
   .kv.gras span{color:var(--ink)} .kv.gras b{font-weight:700}
+  .kv.detail span{color:var(--ink-2)}
+  .kv.detail small{display:block; font-size:12px; color:var(--ink-3); margin-top:1px}
+  #impression .kv.detail small{font-size:6.5pt; color:#555}
   /* dates de la période en tête de carte : sans libellé, il n'y a pas la place
      pour les deux et l'un chevaucherait l'autre */
   .datescarte{font-size:11.5px; color:var(--ink-3); margin:1px 0 7px}
@@ -211,6 +217,9 @@
   .voile .panneau{background:var(--card); border-radius:18px; padding:24px 28px 28px;
     width:100%; max-width:780px; box-shadow:0 24px 70px rgba(0,0,0,.28)}
   .voile .panneau:has(.pdfvue){max-width:940px}
+  .voile .panneau{overflow-x:hidden; touch-action:pan-y}
+  .voile input[type=date]{-webkit-appearance:none; appearance:none; min-width:0; max-width:100%; display:block}
+  .voile input[type=date]::-webkit-date-and-time-value{text-align:left}
   .pdfvue{width:100%; height:62vh; min-height:380px; border:1px solid var(--line);
     border-radius:12px; background:var(--page)}
 
@@ -307,8 +316,6 @@
     .head .hrow{flex-wrap:wrap; gap:12px}
     .drop{width:38px; height:38px; border-radius:10px}
     /* la langue passe sous le titre plutôt que de l'écraser */
-    .langs{margin-left:0; order:3; width:100%}
-    .langs button{flex:1; justify-content:center}
     .hrow.barre{flex-wrap:wrap; gap:10px; margin-top:14px}
     .fluides{width:100%}
     .fluides button{flex:1; justify-content:center}
@@ -326,6 +333,7 @@
     .bhead h2{font-size:18px}
     /* le sélecteur de période prenait 340 points de large, il débordait */
     .perio{min-width:0; width:100%; margin:0}
+    .perio .ds-b span{white-space:normal}
     /* La saisie devient une feuille qui remonte du bas.
        inset:0 couvre la zone masquée par la barre d'outils de Safari : le bas
        du formulaire s'y cache, et comme le navigateur croit que tout tient, il
@@ -359,9 +367,7 @@
     .drop{display:none}
     .head .hrow:first-child{flex-wrap:nowrap; align-items:flex-start}
     .head h1{font-size:19px; flex:1; min-width:0}
-    .langs{order:0; width:auto; margin-left:auto}
-    .langs button{flex:none; padding:5px 10px; min-height:34px; font-size:12.5px}
-    .langs button span{display:none}
+    .langs button{padding:5px 10px; min-height:36px}
     nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; overflow:visible}
     nav.tabs button{white-space:normal; text-align:center; line-height:1.25; padding:8px 2px; font-size:14px}
     #rel-plus, #fac-plus{white-space:nowrap; padding:8px 12px; font-size:14px}
@@ -484,8 +490,8 @@
     <div class="drop" id="i-drop"></div>
     <h1 id="h-titre"></h1>
     <div class="langs noprint">
-      <button id="b-fr" class="on" onclick="setLang('fr')">Français</button>
-      <button id="b-uk" onclick="setLang('uk')"><span id="i-globe"></span>Українська</button>
+      <button id="b-fr" class="on" onclick="setLang('fr')" lang="fr" title="Français" aria-label="Français">FR</button>
+      <button id="b-uk" onclick="setLang('uk')" lang="uk" title="Українська" aria-label="Українська">УК</button>
     </div>
   </div>
   <div class="hrow barre noprint">
@@ -532,7 +538,6 @@ const SVG = {
   barres:'<path d="M4 19V9.5M9.4 19V5M14.8 19v-6.4M20.2 19v-9"/>',
   disque:'<path d="M5 4.5h11l3 3v12h-14z"/><path d="M8.6 4.5v5h6.8v-5M8.6 19.5v-6h6.8v6"/>',
   alerte:'<path d="M12 4.3 3.1 19.7h17.8L12 4.3Z"/><path d="M12 10.2v4.4M12 17.1v.1"/>',
-  globe:'<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.2 2.4 3.3 5.2 3.3 8.4S14.2 18 12 20.4C9.8 18 8.7 15.2 8.7 12S9.8 6 12 3.6Z"/>',
   plus:'<path d="M12 5.6v12.8M5.6 12h12.8"/>',
   immeuble:'<rect x="3.4" y="3.4" width="9.2" height="17.2" rx="1.6"/><rect x="12.6" y="9" width="8" height="11.6" rx="1.6"/><path d="M6.2 7.4h3.2M6.2 11h3.2M6.2 14.6h3.2M15.4 13h2.4M15.4 16.6h2.4"/>',
   chevron:'<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>'
@@ -578,6 +583,7 @@ fr:{
 
  abonnement:"Abonnement", aboCta:"Abonnement et CTA", ctaComprise:"CTA comprise",
  accise:"Taxe",
+ partDe:"{p} % de {x}",
  energie:"Énergie", eau:"Eau",
  lesLogements:"Les quatre logements",
 
@@ -704,8 +710,6 @@ fr:{
  luLitre:"prix au litre", luFixe:"abonnement", luMontant:"montant total", luVolume:"consommation",
  luPeriode:"période", luHC:"prix heures creuses", luHP:"prix heures pleines",
  luAccise:"taxe sur l'électricité", luCta:"CTA", luKva:"puissance",
- ligneTarifEau:"{j} jours · {p} € le m³ en moyenne, TTC · {a} d'abonnement",
- ligneTarifElec:"{j} jours · {hc} € en heures creuses, {hp} € en heures pleines, hors taxes · {a} de parts fixes HT",
  voirTarif:"d'où viennent ces prix", masquerTarif:"masquer le détail",
  phraseEcart:"Le compteur général a relevé {g} contre {s} pour la somme des logements, soit {e} {sens}, {p} %.",
  deMoins:"de moins", dePlus:"de plus",
@@ -792,6 +796,7 @@ uk:{
  abonnement:"Абонентська плата", aboCta:"Абонплата та внесок за передачу",
  ctaComprise:"включно з внеском за передачу",
  accise:"Податок",
+ partDe:"{p} % від {x}",
  energie:"Електроенергія", eau:"Вода",
  lesLogements:"Чотири помешкання",
 
@@ -918,8 +923,6 @@ uk:{
  luLitre:"ціна за літр", luFixe:"абонплата", luMontant:"загальна сума", luVolume:"обсяг",
  luPeriode:"період", luHC:"ціна нічного тарифу", luHP:"ціна денного тарифу",
  luAccise:"податок на електрику", luCta:"внесок за передачу", luKva:"потужність",
- ligneTarifEau:"{j} днів · {p} € за м³ у середньому, з ПДВ · {a} абонплати",
- ligneTarifElec:"{j} днів · {hc} € нічний тариф, {hp} € денний тариф, без ПДВ · {a} фіксованих часток без ПДВ",
  voirTarif:"звідки ці ціни", masquerTarif:"сховати деталі",
  phraseEcart:"Загальний лічильник зафіксував {g} проти {s} за сумою помешкань, тобто на {e} {sens}, {p} %.",
  deMoins:"менше", dePlus:"більше",
@@ -1713,12 +1716,29 @@ function tableTarif(r){
     <tbody>${lignesTarif(r, cellules)}</tbody></table></div>`;
 }
 
-function ligneTarif(r){
-  const dp = FLUIDES[r.fluide].decPrix, a = eur(versAff(r, r.fixe));
-  if(r.fluide === 'eau')
-    return t('ligneTarifEau',{j:r.nbJours, p:nf(r.TP.pu.u,dp), a});
-  return t('ligneTarifElec',{j:r.nbJours, hc:nf(versAff(r, r.TP.pu.hc),dp),
-                             hp:nf(versAff(r, r.TP.pu.hp),dp), a});
+function quantiteDetail(v, fl){
+  return qte(v, fl, Math.abs(v - Math.round(v)) < 1e-6 ? FLUIDES[fl].dec : Math.max(1, FLUIDES[fl].dec));
+}
+function lignesDetail(r, l, p){
+  const fl = r.fluide, cads = r.cads, dp = FLUIDES[fl].decPrix;
+  const k = p.ht ? 1/(1 + r.TP.tva/100) : 1;
+  const montants = cads.map(c=> Math.round(l.facture[c]*r.TP.pu[c]*k*100)/100);
+  const reste = Math.round((p.ene - montants.reduce((a,b)=>a+b,0))*100)/100;
+  montants[montants.length-1] = Math.round((montants[montants.length-1] + reste)*100)/100;
+  const lignes = cads.map((c,i)=>({lib: fl === 'eau' ? t('eau') : nomCadran(c),
+    calc: quantiteDetail(l.facture[c], fl) + ' × ' + nf(r.TP.pu[c]*k, dp) + ' €', m: montants[i]}));
+  if(p.acc) lignes.push({lib: t('accise'),
+    calc: quantiteDetail(l.totalFacture, fl) + ' × ' + nf(r.TP.accise*k, dp) + ' €', m: p.acc});
+  const pct = l.cleFixe*100;
+  lignes.push({lib: fl === 'elec' ? t('aboCta') : t('abonnement'),
+    calc: r.fixe > 0 ? t('partDe',{p:nf(pct, Math.abs(pct - Math.round(pct)) < 0.05 ? 0 : 1),
+                                   x:eur(versAff(r, r.fixe))}) : '',
+    m: p.pf});
+  return lignes;
+}
+function detailMontants(r, l, p){
+  return lignesDetail(r, l, p).map(x=> `<div class="kv detail"><span>${x.lib}${x.calc ? `<small class="num">${x.calc}</small>` : ''}</span>
+    <b class="num">${eur(x.m)}</b></div>`).join('');
 }
 
 /* Ce que le fournisseur facture, contre ce que les locataires paient. La
@@ -1803,10 +1823,7 @@ function carteLogement(r, l, i, statique){
       <div class="kv gras"><span>${t('volumeFacture')}</span>
         <b class="num">${qte(l.totalFacture, fl)}</b></div>` : ''}
       <div class="sep2"></div>
-      <div class="kv"><span>${fl==='eau'?t('eau'):t('energie')}</span><b class="num">${eur(p.ene)}</b></div>
-      ${p.acc ? `<div class="kv"><span>${t('accise')}</span><b class="num">${eur(p.acc)}</b></div>` : ''}
-      <div class="kv"><span>${fl==='elec'?t('aboCta'):t('abonnement')}</span>
-        <b class="num">${eur(p.pf)}</b></div>
+      ${detailMontants(r, l, p)}
       ${p.ht ? `<div class="kv gras"><span>${t('totalHT')}</span>
         <b class="num">${eur(p.sousTotal)}</b></div>
       <div class="kv"><span>${t('avisTvaL',{x:nf(r.TP.tva,0)})}</span>
@@ -1869,9 +1886,7 @@ function vueRepartition(){
         <select id="s-per">${toutes.map((p,k)=>
           `<option value="${k}" ${k===courant?'selected':''}>${p.valide?'':'⚠ '}${p.d} ${t('jours')} · ${dateFr(p.A.date)} → ${dateFr(p.B.date)}</option>`
         ).join('')}</select></label></div>
-    <p class="tarifLigne">${/* le détail ouvert porte déjà tous ces chiffres */
-      detailTarif ? `${r.nbJours} ${t('jours')}` : ligneTarif(r)}
-      <a href="#" id="t-detail">${detailTarif ? t('masquerTarif') : t('voirTarif')}</a></p>
+    <p class="tarifLigne"><a href="#" id="t-detail">${detailTarif ? t('masquerTarif') : t('voirTarif')}</a></p>
     ${detailTarif ? tableTarif(r) : ''}
     ${r.alertes.filter(a=> a.t === 'err').map(a=>`<div class="msg err">${a.m}</div>`).join('')}
     ${grilleCartes(r, false)}
@@ -3909,7 +3924,6 @@ function tout(){
   $('#fac-plus').innerHTML = ico('plus',15) + ' ' + t('saisieFacture');
   rafraichir();
 }
-$('#i-globe').innerHTML = ico('globe',15);
 document.body.dataset.fluide = FL;
 setLang(LANG);
 synchroniserAuDemarrage();
