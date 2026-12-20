@@ -18,7 +18,7 @@
   :root{
     color-scheme: light;
     --page:#f4f5f7; --card:#ffffff; --line:#e6e9ee;
-    --ink:#111827; --ink-2:#4b5563; --ink-3:#8b93a1;
+    --ink:#111827; --ink-2:#4b5563; --ink-3:#687080;
     --accent:#2a78d6; --accent-soft:#eaf2fc;
     --warn:#8a5a00; --warn-bg:#fdf4e3; --err:#a4241f; --err-bg:#fbecea;
     --c0:#2a78d6; --c0bg:#eef4fd;
@@ -133,7 +133,7 @@
   table{width:100%; border-collapse:collapse; font-size:14px}
   th,td{padding:13px 12px; text-align:right; border-bottom:1px solid var(--line)}
   th:first-child,td:first-child{text-align:left}
-  th{font-size:11px; color:#8b96ab; text-transform:uppercase; letter-spacing:.06em;
+  th{font-size:12px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.06em;
      font-weight:600; padding-bottom:12px}
   tbody tr:last-child td{border-bottom:none}
   /* un montant ne se coupe pas : « 0,03085 » sur une ligne et « € » sur la
@@ -150,7 +150,7 @@
   .msg.err{background:var(--err-bg); color:var(--err)}
   .msg.info{background:var(--accent-soft); color:var(--accent)}
 
-  label{display:block; font-size:11.5px; color:var(--ink-3); text-transform:uppercase;
+  label{display:block; font-size:12.5px; color:var(--ink-3); text-transform:uppercase;
         letter-spacing:.05em; margin-bottom:4px}
   textarea{resize:vertical; min-height:74px; line-height:1.45}
   input,select,textarea{width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:9px;
@@ -355,6 +355,35 @@
     .scroll tr.tot td:first-child{background:var(--accent-soft)}
     th,td{padding:10px 9px}
   }
+  @media (max-width:760px){
+    .drop{display:none}
+    .head .hrow:first-child{flex-wrap:nowrap; align-items:flex-start}
+    .head h1{font-size:19px; flex:1; min-width:0}
+    .langs{order:0; width:auto; margin-left:auto}
+    .langs button{flex:none; padding:5px 10px; min-height:34px; font-size:12.5px}
+    .langs button span{display:none}
+    nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; overflow:visible}
+    nav.tabs button{white-space:normal; text-align:center; line-height:1.25; padding:8px 2px; font-size:14px}
+    #rel-plus, #fac-plus{white-space:nowrap; padding:8px 12px; font-size:14px}
+    .hf{flex-wrap:wrap; white-space:normal; width:100%}
+    .hf .seg, .hf .ds{width:100%}
+    .seg button{flex:1}
+    table.pile thead{display:none}
+    table.pile, table.pile tbody, table.pile tr{display:block; width:100%}
+    table.pile tr{border:1px solid var(--line); border-radius:12px; padding:6px 12px; margin-bottom:10px}
+    table.pile td{display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+      padding:5px 0; border:none; text-align:right; white-space:normal}
+    table.pile td::before{content:attr(data-label); color:var(--ink-2); font-size:13px; text-align:left}
+    .scroll table.pile td:first-child{position:static; font-weight:700; padding-top:8px}
+    table.pile td:first-child::before{content:none}
+    table.pile td.vide-pile{display:none}
+    table.pile tr.tot{background:var(--accent-soft)}
+    table.pile tr.tot td{background:none}
+  }
+  @media (min-width:1700px){ html{zoom:1.2} }
+  @media (min-width:2100px){ html{zoom:1.45} }
+  @media (min-width:2600px){ html{zoom:1.65} }
+  @media print{ html{zoom:1} }
   @media (max-width:430px){
     .head h1{font-size:20px}
     .quad{gap:10px}
@@ -541,7 +570,10 @@ fr:{
  cadHCcourt:"HC", cadHPcourt:"HP",
  prixUnitEau:"Prix du m³ TTC", prixUnitElec:"Prix du kWh HT",
  uHT:"HT", uTTC:"TTC", totalHT:"Total hors taxes",
- compteurGen:"Compteur général", compteurGenFac:"Compteur général, facultatif",
+ compteurGen:"Compteur général", compteurGenFac:"Compteur EDF (général)",
+ errGeneralRequis:"Relevez aussi le compteur EDF : c'est lui qui permet de répartir entre les logements l'électricité qu'aucun sous-compteur ne mesure.",
+ indexAbsentCalc:"Aucun index n'est saisi pour le compteur {x} au {da} ou au {db}. Sa consommation est comptée pour zéro dans ce décompte : complétez le relevé avant de l'envoyer.",
+ aboEnAttente:"L'abonnement et la CTA de cette période ne sont pas encore comptés : ils le seront quand la facture EDF qui la couvre sera saisie.",
  sansGeneral:"Aucun index n'est saisi pour le compteur général sur cette période. Le total facturé est pris égal à la somme des sous-compteurs, et aucun écart n'est réparti.",
 
  abonnement:"Abonnement", aboCta:"Abonnement et CTA", ctaComprise:"CTA comprise",
@@ -609,6 +641,10 @@ fr:{
  syncInactive:"Synchronisation inactive : cet appareil travaille seul.",
  syncJamais:"Réglages enregistrés, aucune synchronisation encore faite.",
  syncDernier:"Dernière synchronisation le {d}.",
+ syncExpire:"La clé expire le",
+ syncExpireInconnue:"Indiquez la date d'expiration de la clé GitHub dans « Sauvegarde et données », pour recevoir un avertissement un mois avant qu'elle ne cesse de fonctionner.",
+ syncExpireBientot:"La clé GitHub de cet appareil expire le {d}, dans {n} jours. Créez-en une nouvelle sur GitHub et collez-la dans « Sauvegarde et données », sinon la synchronisation s'arrêtera.",
+ syncExpiree:"La clé GitHub de cet appareil a expiré le {d} : cet appareil ne partage plus ses saisies. Créez-en une nouvelle sur GitHub et collez-la dans « Sauvegarde et données ».",
  syncEnCours:"Synchronisation en cours…",
  syncFaite:"À jour. {a} enregistrements repris des autres appareils, {m} mis à jour.",
  syncConflit:"Quelqu'un a écrit en même temps que vous, trois fois de suite. Vos données sont saines, réessayez dans un instant.",
@@ -676,6 +712,8 @@ fr:{
  pdfJoint:"Facture d'origine", pdfOuvrir:"Ouvrir dans un onglet",
  pdfJoindre:"Joindre le PDF", pdfRemplacer:"Remplacer le PDF",
  pdfAucun:"Aucun document n'est joint à cette facture.",
+ pdfIndisponible:"Le document n'est pas sur cet appareil et le dépôt partagé n'a pas pu être joint. Réessayez avec du réseau.",
+ pdfNonGarde:"Le document n'a pas pu être conservé sur cet appareil. Rien n'a été enregistré.",
  pdfTropGros:"Ce fichier dépasse 1,5 Mo. Il ne sera pas conservé, mais les montants ont été lus.",
 
  rapprochTitre:"Rapprochement avec la facture",
@@ -745,7 +783,10 @@ uk:{
  cadHCcourt:"Нічний", cadHPcourt:"Денний",
  prixUnitEau:"Ціна за м³ із ПДВ", prixUnitElec:"Ціна за кВт·год без ПДВ",
  uHT:"без ПДВ", uTTC:"із ПДВ", totalHT:"Разом без податків",
- compteurGen:"Загальний лічильник", compteurGenFac:"Загальний лічильник, необов'язково",
+ compteurGen:"Загальний лічильник", compteurGenFac:"Лічильник EDF (загальний)",
+ errGeneralRequis:"Зніміть також показники лічильника EDF: саме він дозволяє розподілити між помешканнями електроенергію, яку не вимірює жоден лічильник помешкань.",
+ indexAbsentCalc:"Для лічильника {x} не введено показник на {da} або на {db}. У цьому розрахунку його споживання враховано як нуль: доповніть показники, перш ніж надсилати.",
+ aboEnAttente:"Абонплату та CTA за цей період ще не враховано: їх буде додано, коли введете рахунок EDF, що охоплює цей період.",
  sansGeneral:"За цей період показники загального лічильника не введено. Загальний обсяг береться як сума лічильників помешкань, розбіжність не розподіляється.",
 
  abonnement:"Абонентська плата", aboCta:"Абонплата та внесок за передачу",
@@ -814,6 +855,10 @@ uk:{
  syncInactive:"Синхронізацію вимкнено: цей пристрій працює окремо.",
  syncJamais:"Налаштування збережено, синхронізації ще не було.",
  syncDernier:"Остання синхронізація: {d}.",
+ syncExpire:"Ключ діє до",
+ syncExpireInconnue:"Вкажіть дату закінчення дії ключа GitHub у розділі «Резервна копія та дані», щоб отримати попередження за місяць.",
+ syncExpireBientot:"Ключ GitHub цього пристрою діє до {d}, залишилося {n} днів. Створіть новий на GitHub і вставте його в розділі «Резервна копія та дані», інакше синхронізація припиниться.",
+ syncExpiree:"Термін дії ключа GitHub цього пристрою закінчився {d}: пристрій більше не ділиться введеними даними. Створіть новий ключ на GitHub і вставте його в розділі «Резервна копія та дані».",
  syncEnCours:"Синхронізація…",
  syncFaite:"Актуально. {a} записів взято з інших пристроїв, {m} оновлено.",
  syncConflit:"Хтось писав одночасно з вами, тричі поспіль. Ваші дані цілі, спробуйте за мить.",
@@ -881,6 +926,8 @@ uk:{
  pdfJoint:"Оригінал рахунку", pdfOuvrir:"Відкрити у вкладці",
  pdfJoindre:"Додати PDF", pdfRemplacer:"Замінити PDF",
  pdfAucun:"До цього рахунку не додано документа.",
+ pdfIndisponible:"Документа немає на цьому пристрої, а спільне сховище недоступне. Спробуйте ще раз, коли буде мережа.",
+ pdfNonGarde:"Документ не вдалося зберегти на цьому пристрої. Нічого не записано.",
  pdfTropGros:"Файл перевищує 1,5 МБ. Він не буде збережений, але суми прочитано.",
 
  rapprochTitre:"Звірка з рахунком",
@@ -1286,10 +1333,12 @@ function tarifPeriode(fl, A, B){
     couv += n; abo += q;
     parts.push({f, n, part:n/d, abo:q});
   }
-  if(!parts.length){                      // aucune facture datée ne recouvre : la plus récente
+  const porte = !entier || Object.values(porteur).includes(ici);
+  if(!parts.length){
     const f = fs[fs.length-1];
     const pu = {}; cads.forEach(c=> pu[c] = prixDe(f,c));
-    return {pu, accise:acciseDe(f), abo: f.fixeMode==='aucune' ? 0 : fixeDe(f),
+    const aboSeul = f.fixeMode === 'aucune' ? 0 : entier ? 0 : tauxAbo(f) * d;
+    return {pu, accise:acciseDe(f), abo:aboSeul, entier, porte,
             parts:[], F:f, hors:d, tva:tauxTva(f)};
   }
   const ref = parts[parts.length-1];
@@ -1303,7 +1352,7 @@ function tarifPeriode(fl, A, B){
     abo += aboHors;
   }
   const pu = {}; cads.forEach(c=> pu[c] = cumul[c]/d);
-  return {pu, accise:cumulAccise/d, abo, aboHors, entier,
+  return {pu, accise:cumulAccise/d, abo, aboHors, entier, porte,
           parts, F:ref.f, hors:d-couv, tva:tauxTva(ref.f)};
 }
 
@@ -1331,6 +1380,7 @@ function calculer(fl, idA, idB){
   }
   const hasGen = generalReleve(A, B, fl);
   const G = generalDe(fl);
+  const sansIndex = compteursDe(fl).filter(c=> c.logement && cads.some(cad=> brut[c.id][cad] == null));
 
   const zero = () => { const o={}; cads.forEach(c=>o[c]=0); return o; };
   const lignes = logementsDe().map(l=>{
@@ -1380,7 +1430,9 @@ function calculer(fl, idA, idB){
   const ecartTot   = generalTot - sommeTot;
   const pct = sommeTot > 0 ? ecartTot/sommeTot*100 : 0;
 
-  const alertes = [];
+  const alertes = sansIndex.map(c=>({t:'err', m:t('indexAbsentCalc',{x:esc(c.nom),
+    da:dateFr(A.date), db:dateFr(B.date)})}));
+  if(TP.entier && !TP.porte && F.fixeMode !== 'aucune') alertes.push({t:'warn', m:t('aboEnAttente')});
   /* Une période sans facture n'est pas une erreur, mais le prix appliqué est
      alors une extrapolation. Le dire ici et non seulement dans le détail replié :
      personne ne déplie un tableau dont il ignore qu'il contient un avertissement. */
@@ -1808,7 +1860,7 @@ function vueRepartition(){
   const cads = r.cads;
   const courant = toutes.findIndex(p=> p.A.id===c.debut && p.B.id===c.fin);
 
-  let html = `<div class="block">
+  let html = alerteJeton() + `<div class="block">
     <div class="bhead"><div class="badge">${ico('immeuble',28)}</div><div>
       <h2>${t('lesLogements')}</h2></div>
       <label class="perio" for="s-per">
@@ -1821,13 +1873,14 @@ function vueRepartition(){
       detailTarif ? `${r.nbJours} ${t('jours')}` : ligneTarif(r)}
       <a href="#" id="t-detail">${detailTarif ? t('masquerTarif') : t('voirTarif')}</a></p>
     ${detailTarif ? tableTarif(r) : ''}
+    ${r.alertes.filter(a=> a.t === 'err').map(a=>`<div class="msg err">${a.m}</div>`).join('')}
     ${grilleCartes(r, false)}
     <div class="total"><span>${t('totalARegler')}</span><b class="num">${eur(r.totalRefacture)}</b></div>
     ${blocRapprochement(r)}
 
     ${r.mode === 'manuel' && Math.abs(r.cleTotale - 1) > 0.0005
       ? `<div class="msg warn" style="margin-top:13px">${t('partsPasCent')}</div>` : ''}
-    ${r.alertes.map(a=>`<div class="msg ${a.t}" style="margin-top:13px">${a.m}</div>`).join('')}
+    ${r.alertes.filter(a=> a.t !== 'err').map(a=>`<div class="msg ${a.t}" style="margin-top:13px">${a.m}</div>`).join('')}
     ${r.hasGen ? `<p class="englobe">${t('phraseEcart',{g:qte(r.generalTot,fl), s:qte(r.sommeTot,fl),
       e:qte(Math.abs(r.ecartTot),fl), p:nf(Math.abs(r.pct),1),
       sens:r.ecartTot<0?t('deMoins'):t('dePlus')})}
@@ -2470,8 +2523,9 @@ function brancherRelev(){
         if(v < 0) return msg($('#rel-msg'), t('errIndexManquant',{x:esc(c.nom)}));
         o[cad] = v;
       }
-      // le compteur général peut rester vide, un sous-compteur non
-      if(vide && c.logement) return msg($('#rel-msg'), t('errIndexManquant',{x:esc(c.nom)}));
+      const generalAttendu = !c.logement && fl === 'elec' && !relEdit;
+      if(vide && (c.logement || generalAttendu || vide < cadrans(fl).length))
+        return msg($('#rel-msg'), t(c.logement || vide < cadrans(fl).length ? 'errIndexManquant' : 'errGeneralRequis',{x:esc(c.nom)}));
       if(!vide) index[c.id] = o;
     }
     if(!relEdit && relevesDe(fl).some(r=>r.date===date))
@@ -2553,7 +2607,7 @@ function formFac(){
       <div class="row" style="margin-top:0">
         <button class="ghost" id="fac-fichier-btn">${t('importFichier')}</button>
         <input type="file" id="fac-fichier" hidden>
-        ${(S.factures.find(x=>x.id===facEdit) || {}).pdf
+        ${aPdf(S.factures.find(x=>x.id===facEdit))
           ? `<button class="ghost" id="fac-relire">${t('relirePdf')}</button>` : ''}
       </div>
       <textarea id="fac-coller" rows="3" placeholder="${t('importColler')}"></textarea>
@@ -2586,7 +2640,6 @@ function lireFac(){
   const base = {id: facEdit || uid(), fluide: fl,
     libelle: $('#fac-lib').value.trim() || t('facture')+' '+dateFr($('#fac-date').value),
     date: $('#fac-date').value, debut: $('#fac-debut').value, fin: $('#fac-fin').value,
-    pdf: pdfTampon ? pdfTampon.data : undefined, pdfNom: pdfTampon ? pdfTampon.nom : undefined,
     fixeMode: $('#fac-fixe-mode').value};
   if(fl === 'eau') return Object.assign(base, {
     litre: num($('#fac-litre')), prix: num($('#fac-prix')),
@@ -2688,8 +2741,9 @@ function brancherFac(){
   const relire = $('#fac-relire');
   if(relire) relire.onclick = async ()=>{
     const f = S.factures.find(x=>x.id===facEdit);
-    if(!f || !f.pdf) return;
-    const lu = await texteDuPdf(await blobPdf(f.pdf).arrayBuffer());
+    const data = await obtenirPdf(f);
+    if(!data) return msg($('#fac-lu'), t('pdfIndisponible'), 'warn');
+    const lu = await texteDuPdf(await blobPdf(data).arrayBuffer());
     $('#fac-coller').value = lu.txt;
     if(lu.etat === 'vide')           msg($('#fac-lu'), t('importPdfMuet'), 'warn');
     else if(lu.etat === 'illisible') msg($('#fac-lu'), t('importPdfCode'), 'warn');
@@ -2725,7 +2779,7 @@ function brancherFac(){
   $('#fac-fixe-mode').onchange = majPrix;
   document.querySelectorAll('#fac-parts [data-part]').forEach(i=> i.oninput = majPrix);
 
-  $('#fac-save').onclick = ()=>{
+  $('#fac-save').onclick = async ()=>{
     const f = lireFac();
     if(!f.date) return msg($('#fac-msg'), t('errDate'));
     const px = Math.max(...cadrans(fl).map(c=> prixDe(f,c)));
@@ -2740,8 +2794,13 @@ function brancherFac(){
       // datées, pour que la fusion sache laquelle des deux versions garder
       S.partsMaj = S.partsMaj || {}; S.partsMaj[fl] = maintenant();
     }
-    if(facEdit) marquer(Object.assign(S.factures.find(x=>x.id===facEdit), f));
-    else S.factures.push(marquer(f));
+    const cible = facEdit ? Object.assign(S.factures.find(x=>x.id===facEdit), f) : f;
+    if(pdfTampon){
+      try{ await garderPdf(cible, pdfTampon.data, pdfTampon.nom); }
+      catch(e){ return msg($('#fac-msg'), t('pdfNonGarde')); }
+    }
+    marquer(cible);
+    if(!facEdit) S.factures.push(cible);
     S.factures.sort((a,b)=> (a.date||'')<(b.date||'')?-1:1);
     sauver(); fermer(); rafraichir();
   };
@@ -2749,8 +2808,10 @@ function brancherFac(){
 }
 
 /* Consultation d'une facture : lecture seule, la correction est ailleurs. */
+let facAffichee = null;
 function voirFac(id){
   const f = S.factures.find(x=>x.id===id); if(!f) return;
+  facAffichee = id;
   const fl = f.fluide, cads = cadrans(fl), dp = FLUIDES[fl].decPrix;
   const li = (a,b)=> b ? `<tr><td>${a}</td><td class="num">${b}</td></tr>` : '';
   $('#modal').innerHTML = `<div class="voile"><div class="panneau">
@@ -2781,12 +2842,12 @@ function voirFac(id){
         <td class="num">${cads.map(c=> (cads.length>1?nomCadranCourt(c)+' ':'')
           + nf(prixAff(f,c),dp)+' €').join(' · ')} · ${sourcePrix(f)}</td></tr>
     </tbody></table>
-    ${f.pdf ? `<h4>${t('pdfJoint')}</h4><iframe id="v-pdf" class="pdfvue"></iframe>`
+    ${aPdf(f) ? `<h4>${t('pdfJoint')}</h4><div id="v-pdf-msg"></div><iframe id="v-pdf" class="pdfvue"></iframe>`
             : `<p class="englobe">${t('pdfAucun')}</p>`}
     <div class="row"><button class="act" id="v-edit">${t('modifier')}</button>
       <button class="ghost" id="v-close">${t('fermer')}</button>
-      ${f.pdf ? `<button class="ghost" id="v-ouvrir">${t('pdfOuvrir')}</button>` : ''}
-      <button class="ghost" id="v-joindre">${f.pdf ? t('pdfRemplacer') : t('pdfJoindre')}</button>
+      ${aPdf(f) ? `<button class="ghost" id="v-ouvrir">${t('pdfOuvrir')}</button>` : ''}
+      <button class="ghost" id="v-joindre">${aPdf(f) ? t('pdfRemplacer') : t('pdfJoindre')}</button>
       <button class="ghost" id="v-suppr" style="margin-left:auto; flex:none;
         border-color:var(--err); color:var(--err)">${t('supprimer')}</button>
       <input type="file" id="v-fichier" accept="application/pdf,.pdf" hidden></div>
@@ -2800,22 +2861,27 @@ function voirFac(id){
     if(!confirm(t('confSupprFac',{x:f.libelle}))) return;
     enterrer('factures', id);
     S.factures = S.factures.filter(x=>x.id !== id);
+    oublierPdf(id);
     sauver(); fermer(); rafraichir();
   };
-  if(f.pdf){
+  if(aPdf(f)) obtenirPdf(f).then(data=>{
+    if(facAffichee !== id || !$('#v-pdf')) return;
+    if(!data){ $('#v-pdf').hidden = true; return msg($('#v-pdf-msg'), t('pdfIndisponible'), 'warn'); }
     libererPdf();
-    urlPdf = URL.createObjectURL(blobPdf(f.pdf));
+    urlPdf = URL.createObjectURL(blobPdf(data));
     $('#v-pdf').src = urlPdf;
     $('#v-ouvrir').onclick = ()=> window.open(urlPdf, '_blank');
-  }
+  });
   $('#v-joindre').onclick = ()=> $('#v-fichier').click();
   $('#v-fichier').onchange = async e => {
     const fic = e.target.files[0]; e.target.value = '';
     if(!fic) return;
     if(fic.size > 1500000) return alert(t('pdfTropGros'));
-    f.pdf = await new Promise(res=>{ const fr = new FileReader();
+    const data = await new Promise(res=>{ const fr = new FileReader();
       fr.onload = ()=> res(fr.result); fr.readAsDataURL(fic); });
-    f.pdfNom = fic.name; marquer(f);
+    try{ await garderPdf(f, data, fic.name); }
+    catch(e){ return alert(t('pdfNonGarde')); }
+    marquer(f);
     sauver(); voirFac(id);
   };
   const voile = $('#modal .voile');
@@ -2879,7 +2945,7 @@ function ouvrir(type){
   const champ = $('#modal input'); if(champ) champ.focus();
 }
 function fermer(){
-  libererPdf(); pdfTampon = null;
+  libererPdf(); pdfTampon = null; facAffichee = null;
   $('#modal').hidden = true; $('#modal').innerHTML = '';
   document.body.style.overflow = ''; relEdit = facEdit = null;
 }
@@ -2921,6 +2987,8 @@ function blocSauvegarde(){
       <div style="margin-top:12px"><label>${t('syncJetonChamp')}</label>
         <input type="password" id="sync-jeton" autocomplete="off"
                value="${esc(c.jeton || '')}"></div>
+      <div class="grid g2" style="margin-top:12px"><div><label>${t('syncExpire')}</label>
+        <input type="date" id="sync-expire" value="${esc(c.expire || '')}"></div></div>
       <div class="row"><button class="act" id="sync-go">${t('syncMaintenant')}</button>
         <button class="ghost" id="sync-oublier">${t('syncOublier')}</button></div>
       <p class="englobe" id="sync-etat"></p>
@@ -2963,9 +3031,10 @@ function brancherSauvegarde(){
       c.depot  = $('#sync-depot').value.trim();
       c.chemin = $('#sync-chemin').value.trim() || 'gascourt.json';
       c.jeton  = $('#sync-jeton').value.trim();
+      c.expire = $('#sync-expire').value;
       ecrireSync(c);
     };
-    ['#sync-depot','#sync-chemin','#sync-jeton'].forEach(x=> $(x).onchange = retenir);
+    ['#sync-depot','#sync-chemin','#sync-jeton','#sync-expire'].forEach(x=> $(x).onchange = retenir);
     cs.onclick = async ()=>{
       retenir();
       cs.disabled = true;
@@ -3039,6 +3108,15 @@ const CLE_SYNC = KEY + '-sync';
 const lireSync  = () => { try{ return JSON.parse(localStorage.getItem(CLE_SYNC)) || {}; }
                           catch(e){ return {}; } };
 const ecrireSync = o => localStorage.setItem(CLE_SYNC, JSON.stringify(o));
+function alerteJeton(){
+  const c = lireSync();
+  if(!c.jeton) return '';
+  if(!c.expire) return `<div class="msg info">${t('syncExpireInconnue')}</div>`;
+  const reste = jours(new Date().toISOString().slice(0,10), c.expire);
+  if(reste > 30) return '';
+  return `<div class="msg ${reste < 0 ? 'err' : 'warn'}">${t(reste < 0 ? 'syncExpiree' : 'syncExpireBientot',
+    {d:dateFr(c.expire), n:Math.max(reste, 0)})}</div>`;
+}
 const syncPret = () => { const c = lireSync(); return !!(c.depot && c.jeton); };
 
 /* Le jeton n'entre jamais dans l'export : c'est un identifiant d'appareil, pas
@@ -3054,21 +3132,22 @@ const enBase64 = s => {
 const deBase64 = b =>
   new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c=>c.charCodeAt(0)));
 
-function urlSync(c){
+function urlSync(c, chemin){
   return 'https://api.github.com/repos/' + c.depot + '/contents/'
-    + (c.chemin || 'gascourt.json').split('/').map(encodeURIComponent).join('/');
+    + (chemin || c.chemin || 'gascourt.json').split('/').map(encodeURIComponent).join('/');
 }
-async function appelSync(c, methode, corps){
-  return fetch(urlSync(c), {
+async function appelGitHub(c, url, methode, corps, accept){
+  return fetch(url, {
     method: methode,
     headers: {
       Authorization: 'Bearer ' + c.jeton,
-      Accept: 'application/vnd.github+json',
+      Accept: accept || 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28'
     },
     body: corps ? JSON.stringify(corps) : undefined
   });
 }
+const appelSync = (c, methode, corps, chemin) => appelGitHub(c, urlSync(c, chemin), methode, corps);
 
 /* Ce qu'on envoie : l'état, sans les réglages d'affichage propres à l'appareil. */
 function etatAEnvoyer(){
@@ -3084,7 +3163,13 @@ async function tirer(c){
   if(r.status === 401 || r.status === 403) throw new Error('jeton');
   if(!r.ok) throw new Error('http ' + r.status);
   const j = await r.json();
-  return {sha: j.sha, contenu: JSON.parse(deBase64(j.content))};
+  let b64 = j.content;
+  if(!b64 && j.sha){
+    const rb = await appelGitHub(c, 'https://api.github.com/repos/' + c.depot + '/git/blobs/' + j.sha, 'GET');
+    if(!rb.ok) throw new Error('http ' + rb.status);
+    b64 = (await rb.json()).content;
+  }
+  return {sha: j.sha, contenu: JSON.parse(deBase64(b64))};
 }
 
 async function pousser(c, sha, message){
@@ -3145,7 +3230,9 @@ async function synchroniser(manuelle){
         const {etat, rap} = fusionner(S, distant.contenu);
         S = etat; sauver(true);
         rapport = rap;
+        await extrairePdfs();
       }
+      await envoyerPdfs(c);
       if(!distant.absent){
         const perdu = pertes(distant.contenu, JSON.parse(etatAEnvoyer()));
         if(perdu.length) return {etat:'perte', perdu};
@@ -3199,6 +3286,118 @@ function majEtatSync(r){
   el.textContent = t(mots[r.etat] || 'syncReseau',
     r.rap ? {a:r.rap.ajoutes, m:r.rap.majs} : {a:0, m:0});
   el.className = 'englobe' + (r.etat === 'ok' ? '' : ' alerte');
+}
+
+const CLE_PDF_ATTENTE = KEY + '-pdf-attente';
+const pdfEnAttente = () => { try{ return JSON.parse(localStorage.getItem(CLE_PDF_ATTENTE)) || []; }
+                             catch(e){ return []; } };
+const noterPdfEnAttente = ids => localStorage.setItem(CLE_PDF_ATTENTE, JSON.stringify([...new Set(ids)]));
+const aPdf = f => !!(f && (f.pdf || f.pdfChemin || f.pdfNom));
+
+let reservePdf = (()=>{
+  const memoire = new Map();
+  let base = null;
+  const ouvrirBase = () => base || (base = new Promise(ok=>{
+    if(typeof indexedDB === 'undefined') return ok(null);
+    try{
+      const r = indexedDB.open(KEY + '-pdf', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('pdf');
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ok(null);
+    }catch(e){ ok(null); }
+  }));
+  const operation = async (mode, fn) => {
+    const db = await ouvrirBase();
+    if(!db) return null;
+    return new Promise((ok, ko)=>{
+      const tx = db.transaction('pdf', mode);
+      const req = fn(tx.objectStore('pdf'));
+      tx.oncomplete = () => ok(req.result);
+      tx.onerror = () => ko(tx.error);
+    });
+  };
+  return {
+    durable: async () => !!(await ouvrirBase()),
+    lire: async id => memoire.has(id) ? memoire.get(id) : (await operation('readonly', s => s.get(id))) || null,
+    ecrire: async (id, v) => { memoire.set(id, v); await operation('readwrite', s => s.put(v, id)); },
+    effacer: async id => { memoire.delete(id); await operation('readwrite', s => s.delete(id)); }
+  };
+})();
+
+async function garderPdf(f, data, nom){
+  await reservePdf.ecrire(f.id, {chemin:null, data});
+  noterPdfEnAttente(pdfEnAttente().concat([f.id]));
+  f.pdfNom = nom;
+  delete f.pdf;
+}
+
+async function oublierPdf(id){
+  noterPdfEnAttente(pdfEnAttente().filter(x => x !== id));
+  try{ await reservePdf.effacer(id); }catch(e){}
+}
+
+async function extrairePdfs(){
+  if(!(await reservePdf.durable())) return false;
+  const attente = pdfEnAttente();
+  let change = false;
+  for(const f of S.factures){
+    if(!f.pdf) continue;
+    try{ await reservePdf.ecrire(f.id, {chemin:null, data:f.pdf}); }
+    catch(e){ continue; }
+    attente.push(f.id);
+    delete f.pdf;
+    change = true;
+  }
+  if(change){ noterPdfEnAttente(attente); sauver(true); }
+  return change;
+}
+
+async function envoyerPdfs(c){
+  const reste = [];
+  for(const id of pdfEnAttente()){
+    const f = S.factures.find(x => x.id === id);
+    const local = await reservePdf.lire(id);
+    if(!f || !local || !local.data) continue;
+    const chemin = 'pdf/' + id + '-' + Date.now().toString(36) + '.pdf';
+    const r = await appelSync(c, 'PUT', {message:'Gascourt · pièce jointe',
+      content: String(local.data).split(',')[1]}, chemin);
+    if(r.status === 401 || r.status === 403) throw new Error('jeton');
+    if(!r.ok){ reste.push(id); continue; }
+    f.pdfChemin = chemin;
+    marquer(f);
+    await reservePdf.ecrire(id, {chemin, data: local.data});
+  }
+  noterPdfEnAttente(reste);
+  sauver(true);
+  if(reste.length) throw new Error('pdf');
+}
+
+async function obtenirPdf(f){
+  if(!f) return null;
+  if(f.pdf) return f.pdf;
+  const local = await reservePdf.lire(f.id);
+  if(local && local.data && (local.chemin === null || local.chemin === f.pdfChemin)) return local.data;
+  const c = lireSync();
+  if(!f.pdfChemin || !c.depot || !c.jeton) return local ? local.data : null;
+  try{
+    const r = await appelGitHub(c, urlSync(c, f.pdfChemin), 'GET', null, 'application/vnd.github.raw');
+    if(!r.ok) return local ? local.data : null;
+    const octets = new Uint8Array(await r.arrayBuffer());
+    let bin = '';
+    for(let i = 0; i < octets.length; i += 0x8000)
+      bin += String.fromCharCode.apply(null, octets.subarray(i, i + 0x8000));
+    const data = 'data:application/pdf;base64,' + btoa(bin);
+    await reservePdf.ecrire(f.id, {chemin: f.pdfChemin, data});
+    return data;
+  }catch(e){ return local ? local.data : null; }
+}
+
+async function synchroniserAuDemarrage(){
+  await extrairePdfs();
+  if(!syncPret()) return;
+  const r = await synchroniser(false);
+  majEtatSync(r);
+  if(r.etat === 'ok' && r.rap && (r.rap.ajoutes || r.rap.majs)) rafraichir();
 }
 
 /* ── reprise des montants depuis le texte d'une facture ── */
@@ -3653,7 +3852,20 @@ function vuePied(){
   brancherSauvegarde();
 }
 
-function rafraichir(){ vueRepartition(); vueConso(); vueDonnees(); vuePied(); }
+function rafraichir(){ vueRepartition(); vueConso(); vueDonnees(); vuePied(); empilerTableaux(); }
+function empilerTableaux(){
+  document.querySelectorAll('#vue-conso .scroll table, #vue-donnees .scroll table').forEach(tab=>{
+    const tetes = [...tab.querySelectorAll('thead th')].map(th=> [...th.childNodes].map(n=> n.textContent.trim()).filter(Boolean).join(' '));
+    if(!tetes.length) return;
+    tab.classList.add('pile');
+    tab.querySelectorAll('tbody tr').forEach(tr=>{
+      [...tr.children].forEach((td, i)=>{
+        td.dataset.label = tetes[i] || '';
+        td.classList.toggle('vide-pile', !td.textContent.trim() || td.textContent.trim() === '—');
+      });
+    });
+  });
+}
 
 function setLang(l){
   LANG = l; localStorage.setItem(KEY+'-lang', l);
@@ -3700,6 +3912,15 @@ function tout(){
 $('#i-globe').innerHTML = ico('globe',15);
 document.body.dataset.fluide = FL;
 setLang(LANG);
+synchroniserAuDemarrage();
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'visible' && $('#modal').hidden) synchroniserAuDemarrage();
+});
+window.addEventListener('online', ()=>{ if($('#modal').hidden) synchroniserAuDemarrage(); });
+if(typeof MutationObserver === 'function'){
+  const observateurTableaux = new MutationObserver(()=> empilerTableaux());
+  ['#vue-conso','#vue-donnees'].forEach(sel=> observateurTableaux.observe($(sel), {childList:true, subtree:true}));
+}
 
 /* Mise en réserve pour l'usage hors ligne. Échoue sans bruit hors d'un serveur :
    la page reste parfaitement utilisable ouverte depuis un fichier.
